@@ -1,0 +1,22 @@
+.content-area { min-height: 300px; max-height: 60vh; }
+.comments-list { display: flex; flex-direction: column; gap: 15px; padding-top: 10px; }
+
+.comment-row {
+  display: flex; gap: 10px;
+  &.own { flex-direction: row-reverse; .bubble { background: #E0F2F1; border-radius: 12px 0 12px 12px; } .avatar { background: #00796B; } }
+}
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: #90A4AE; color: white;
+  display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0;
+}
+
+.bubble {
+  background: #F5F5F5; padding: 10px 15px; border-radius: 0 12px 12px 12px; max-width: 80%; position: relative;
+  .bubble-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 0.85rem; }
+  .user { font-weight: bold; color: #333; margin-right: 10px; }
+  .date { color: #999; }
+  .text { margin: 0; color: #444; line-height: 1.4; }
+  .small-btn { width: 24px; height: 24px; line-height: 24px; mat-icon { font-size: 18px; } }
+}
+.empty { text-align: center; color: #999; padding: 20px; }

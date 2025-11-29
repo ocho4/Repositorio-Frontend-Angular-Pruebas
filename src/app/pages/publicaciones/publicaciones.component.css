@@ -1,0 +1,33 @@
+.foro-desc {
+  background: #E0F2F1;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: #004D40;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  h3 { margin: 0; color: #00796B; }
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.pub-card {
+  border-left: 4px solid #00796B;
+}
+
+.avatar {
+  background-color: #B2DFDB;
+  color: #00695C;
+  display: flex; justify-content: center; align-items: center; border-radius: 50%;
+}
+
+.empty { text-align: center; color: #888; padding: 20px; }

@@ -1,0 +1,70 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="header">
+    <h1>Bibliotecas y Recursos</h1>
+    @if (puedeCrear) {
+      <button mat-raised-button color="primary" (click)="crear()">
+        <mat-icon>add_circle</mat-icon> Nuevo Recurso
+      </button>
+    }
+  </div>
+
+  <mat-tab-group mat-stretch-tabs="false" animationDuration="0ms">
+    
+    <mat-tab label="Explorar Recursos">
+      <div class="grid">
+        @for (rec of recursosTodos; track rec.id) {
+          <mat-card class="resource-card">
+            <mat-card-header>
+              <div mat-card-avatar class="avatar"><mat-icon>school</mat-icon></div>
+              <mat-card-title>{{ rec.titulo }}</mat-card-title>
+              <mat-card-subtitle>
+                {{ rec.nombreCategoria }} | Por: <strong>{{ rec.nombreUsuario }}</strong>
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content><p>{{ rec.descripcion }}</p></mat-card-content>
+            <mat-card-actions align="end">
+              
+              <button mat-icon-button (click)="toggleFavorito(rec)" 
+                      [color]="esFavorito(rec.id) ? 'warn' : ''"
+                      [matTooltip]="esFavorito(rec.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'">
+                <mat-icon>{{ esFavorito(rec.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+              </button>
+              
+              @if (esMio(rec)) {
+                <button mat-icon-button color="primary" (click)="editar(rec)"><mat-icon>edit</mat-icon></button>
+              }
+              @if (puedeEliminar(rec)) {
+                <button mat-icon-button color="warn" (click)="eliminar(rec.id)"><mat-icon>delete</mat-icon></button>
+              }
+            </mat-card-actions>
+          </mat-card>
+        } @empty {
+          <div class="empty">No hay recursos disponibles.</div>
+        }
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Mis Favoritos">
+      <div class="grid">
+        @for (rec of recursosFavoritos; track rec.id) {
+          <mat-card class="resource-card fav">
+            <mat-card-header>
+              <div mat-card-avatar class="avatar fav"><mat-icon>favorite</mat-icon></div>
+              <mat-card-title>{{ rec.titulo }}</mat-card-title>
+              <mat-card-subtitle>{{ rec.nombreCategoria }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content><p>{{ rec.descripcion }}</p></mat-card-content>
+            <mat-card-actions align="end">
+              <button mat-button color="warn" (click)="toggleFavorito(rec)">QUITAR DE FAVORITOS</button>
+            </mat-card-actions>
+          </mat-card>
+        } @empty {
+          <div class="empty">Aún no tienes favoritos guardados.</div>
+        }
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>
